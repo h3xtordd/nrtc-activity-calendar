@@ -1,0 +1,13 @@
+# ไฟล์เก็บค่าความลับและการเชื่อมต่อฐานข้อมูล Supabase
+.env
+.env.local
+.env.*.local
+
+# โฟลเดอร์แพ็กเกจและไฟล์ระบบ
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+
+# การตั้งค่าเฉพาะเครื่องของ VS Code (ถ้ามี)
+.vscode/settings.json

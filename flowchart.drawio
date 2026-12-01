@@ -1,0 +1,124 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0">
+  <diagram id="nangrong-activity-flowchart" name="Flowchart ระบบปฏิทินกิจกรรม วท.นางรอง">
+    <mxGraphModel dx="2049" dy="1138" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="980" pageHeight="1160" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#1e293b;" value="ผังงาน (Flowchart) ระบบลงทะเบียนเพื่อดูปฏิทินกิจกรรมวิทยาลัยเทคนิคนางรอง" vertex="1">
+          <mxGeometry height="30" width="580" x="190" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=13;" value="เริ่มต้นการทำงาน (Start)" vertex="1">
+          <mxGeometry height="45" width="180" x="370" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="home" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="เข้าสู่หน้าแรกของระบบ (index.html)" vertex="1">
+          <mxGeometry height="50" width="240" x="340" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_session" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" value="เข้าสู่ระบบอยู่แล้วหรือไม่?&#xa;(ตรวจสอบ Session)" vertex="1">
+          <mxGeometry height="90" width="220" x="350" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_account" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" value="มีบัญชีผู้ใช้งานหรือยัง?" vertex="1">
+          <mxGeometry height="85" width="220" x="350" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="register_form" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="กรอกข้อมูลลงทะเบียน (Register)&#xa;รหัสนักศึกษา/บุคลากร, ชื่อ-สกุล,&#xa;แผนกวิชา, อีเมล และรหัสผ่าน" vertex="1">
+          <mxGeometry height="70" width="250" x="40" y="352.5" as="geometry" />
+        </mxCell>
+        <mxCell id="save_user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="บันทึกบัญชีผู้ใช้ลง Supabase Auth&#xa;และตารางข้อมูลผู้ลงทะเบียน (users)" vertex="1">
+          <mxGeometry height="60" width="230" x="50" y="468" as="geometry" />
+        </mxCell>
+        <mxCell id="login_form" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="กรอกอีเมลและรหัสผ่าน&#xa;เพื่อเข้าสู่ระบบ (Login)" vertex="1">
+          <mxGeometry height="56" width="240" x="340" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_auth" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" value="ตรวจสอบความถูกต้องกับ&#xa;Supabase Auth ผ่านหรือไม่?" vertex="1">
+          <mxGeometry height="90" width="230" x="345" y="565" as="geometry" />
+        </mxCell>
+        <mxCell id="auth_error" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" value="แจ้งเตือนข้อมูลไม่ถูกต้อง&#xa;ให้กรอกใหม่อีกครั้ง" vertex="1">
+          <mxGeometry height="56" width="195" x="635" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="supabase_db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" value="ฐานข้อมูล Supabase&#xa;(PostgreSQL &amp; RLS)&#xa;ตาราง users / activities" vertex="1">
+          <mxGeometry height="85" width="190" x="65" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="calendar_view" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" value="แสดงหน้าปฏิทินกิจกรรม (calendar.html)&#xa;ดึงข้อมูลตารางปฏิทิน รายละเอียดงาน&#xa;และสถานะกิจกรรมของ วท.นางรอง" vertex="1">
+          <mxGeometry height="70" width="280" x="320" y="687.5" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_admin" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" value="เป็นผู้ดูแลระบบ (Admin) และต้องการ&#xa;เพิ่ม / แก้ไขข้อมูลกิจกรรมหรือไม่?" vertex="1">
+          <mxGeometry height="95" width="250" x="335" y="795" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_manage" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="เพิ่ม / แก้ไข / ลบ ข้อมูลกิจกรรม&#xa;และอัปเดตลงตาราง activities" vertex="1">
+          <mxGeometry height="60" width="230" x="45" y="812.5" as="geometry" />
+        </mxCell>
+        <mxCell id="logout_proc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="กดปุ่มออกจากระบบ (Logout)&#xa;และล้างสถานะการเข้าสู่ระบบ" vertex="1">
+          <mxGeometry height="55" width="240" x="340" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=13;" value="สิ้นสุดการทำงาน (End)" vertex="1">
+          <mxGeometry height="45" width="180" x="370" y="1025" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;" target="home">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="home" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;" target="dec_session">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_no" edge="1" parent="1" source="dec_session" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;" target="dec_account" value="ยังไม่เข้าสู่ระบบ (No)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_yes" edge="1" parent="1" source="dec_session" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="calendar_view" value="เข้าสู่ระบบแล้ว (Yes)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="880" y="265" />
+              <mxPoint x="880" y="723" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4_no" edge="1" parent="1" source="dec_account" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;" target="register_form" value="ยังไม่มีบัญชี (No)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4_yes" edge="1" parent="1" source="dec_account" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;" target="login_form" value="มีบัญชีแล้ว (Yes)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="register_form" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;" target="save_user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="save_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;" target="login_form">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="login_form" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;" target="dec_auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8_no" edge="1" parent="1" source="dec_auth" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;" target="auth_error" value="ไม่ถูกต้อง (No)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8_retry" edge="1" parent="1" source="auth_error" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="login_form">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="733" y="498" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8_yes" edge="1" parent="1" source="dec_auth" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;" target="calendar_view" value="ถูกต้อง (Yes)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_db_read" edge="1" parent="1" source="supabase_db" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;startArrow=classic;startFill=1;" target="calendar_view" value="อ่านข้อมูล (RLS)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="calendar_view" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;" target="dec_admin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10_yes" edge="1" parent="1" source="dec_admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;" target="admin_manage" value="ใช่ (Admin)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10_update" edge="1" parent="1" source="admin_manage" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="supabase_db" value="บันทึกข้อมูล">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10_no" edge="1" parent="1" source="dec_admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;" target="logout_proc" value="ไม่ / ใช้งานเสร็จสิ้น (No)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="logout_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="945OkrFqF6fszAi1p2Xv-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=25;" value="นาย กฤตัชญ์ สีสันต์ สทส 2/1" vertex="1">
+          <mxGeometry height="30" width="330" x="620" y="1110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
