@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ปฏิทินกิจกรรม | วิทยาลัยเทคนิคนางรอง</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- โหลดไลบรารี Supabase JS Client v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="calendar">
+
+    <!-- แถบแสดงสถานะการเชื่อมต่อฐานข้อมูล -->
+    <div id="connectionBanner" class="connection-banner">
+        <span id="connectionStatusText">กำลังตรวจสอบการเชื่อมต่อฐานข้อมูล...</span>
+        <button type="button" class="banner-btn" onclick="openConfigModal()">ตั้งค่า Supabase</button>
+    </div>
+
+    <!-- แถบเมนูด้านบน -->
+    <header class="navbar">
+        <div class="navbar-inner">
+            <div class="brand">
+                <div class="brand-logo">NRTC</div>
+                <div class="brand-text">
+                    <h2>ปฏิทินกิจกรรมวิทยาลัยเทคนิคนางรอง</h2>
+                    <span>ระบบสารสนเทศกิจกรรมนักเรียน นักศึกษา และบุคลากร</span>
+                </div>
+            </div>
+
+            <div class="user-menu">
+                <div class="user-chip">
+                    <div class="user-info-text">
+                        <strong id="navUserName">กำลังโหลดข้อมูลผู้ใช้...</strong>
+                        <small id="navUserMeta">-</small>
+                    </div>
+                    <span id="navRoleBadge" class="role-badge">สมาชิก</span>
+                </div>
+                <button type="button" class="btn btn-danger" onclick="handleLogout()">
+                    ออกจากระบบ
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- เนื้อหาหลัก -->
+    <main class="main-container">
+
+        <!-- การ์ดสรุปสถิติจำนวนกิจกรรม -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div>
+                    <small>กิจกรรมทั้งหมด</small>
+                    <h3 id="statTotal">0</h3>
+                </div>
+                <div class="stat-icon" style="background:#fdf2f2; color:#8b1e24;">📅</div>
+            </div>
+            <div class="stat-card">
+                <div>
+                    <small>กำลังจะจัดขึ้น</small>
+                    <h3 id="statUpcoming">0</h3>
+                </div>
+                <div class="stat-icon" style="background:#fef3c7; color:#b45309;">⏳</div>
+            </div>
+            <div class="stat-card">
+                <div>
+                    <small>กำลังดำเนินการ</small>
+                    <h3 id="statOngoing">0</h3>
+                </div>
+                <div class="stat-icon" style="background:#dbeafe; color:#1d4ed8;">🚀</div>
+            </div>
+            <div class="stat-card">
+                <div>
+                    <small>เสร็จสิ้นแล้ว</small>
+                    <h3 id="statCompleted">0</h3>
+                </div>
+                <div class="stat-icon" style="background:#dcfce7; color:#15803d;">✅</div>
+            </div>
+        </section>
+
+        <!-- แถบเครื่องมือค้นหา กรองสถานะ และสลับมุมมอง -->
+        <section class="toolbar">
+            <div class="toolbar-left">
+                <input type="search" id="searchInput" class="search-input" placeholder="🔍 ค้นหาชื่อกิจกรรม หรือสถานที่..." oninput="renderAllViews()">
+                <select id="statusFilter" onchange="renderAllViews()" style="width:auto;">
+                    <option value="all">ทุกสถานะกิจกรรม</option>
+                    <option value="กำลังจะจัดขึ้น">กำลังจะจัดขึ้น</option>
+                    <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
+                    <option value="เสร็จสิ้นแล้ว">เสร็จสิ้นแล้ว</option>
+                    <option value="เลื่อนการจัดงาน">เลื่อนการจัดงาน</option>
+                </select>
+            </div>
+
+            <div class="toolbar-right">
+                <div class="view-toggle">
+                    <button type="button" id="btnViewBoth" class="view-btn active" onclick="setDisplayMode('both')">ทั้งหมด</button>
+                    <button type="button" id="btnViewCalendar" class="view-btn" onclick="setDisplayMode('calendar')">ตารางปฏิทิน</button>
+                    <button type="button" id="btnViewList" class="view-btn" onclick="setDisplayMode('list')">รายการกิจกรรม</button>
+                </div>
+
+                <!-- ปุ่มเพิ่มกิจกรรม (แสดงเฉพาะผู้ดูแลระบบ Admin) -->
+                <button type="button" id="btnAddActivity" class="btn btn-primary hidden" onclick="openActivityFormModal()">
+                    + เพิ่มกิจกรรมใหม่
+                </button>
+            </div>
+        </section>
+
+        <!-- มุมมองตารางปฏิทินรายเดือน -->
+        <section id="calendarSection" class="calendar-card">
+            <div class="calendar-header">
+                <h3 id="currentMonthLabel">ปฏิทินกิจกรรม</h3>
+                <div class="month-nav">
+                    <button type="button" class="btn btn-secondary" style="padding:7px 12px;" onclick="changeMonth(-1)">◀ เดือนก่อนหน้า</button>
+                    <button type="button" class="btn btn-secondary" style="padding:7px 12px;" onclick="goToToday()">วันนี้</button>
+                    <button type="button" class="btn btn-secondary" style="padding:7px 12px;" onclick="changeMonth(1)">เดือนถัดไป ▶</button>
+                </div>
+            </div>
+            <div class="calendar-grid" id="calendarGridHeader">
+                <div class="calendar-day-header">อาทิตย์</div>
+                <div class="calendar-day-header">จันทร์</div>
+                <div class="calendar-day-header">อังคาร</div>
+                <div class="calendar-day-header">พุธ</div>
+                <div class="calendar-day-header">พฤหัสบดี</div>
+                <div class="calendar-day-header">ศุกร์</div>
+                <div class="calendar-day-header">เสาร์</div>
+            </div>
+            <div class="calendar-grid" id="calendarGridBody"></div>
+        </section>
+
+        <!-- มุมมองรายการกิจกรรม -->
+        <section id="listSection">
+            <h3 style="margin-bottom:14px; font-size:1.2rem;">📋 รายการและรายละเอียดกิจกรรม</h3>
+            <div id="activitiesContainer" class="activities-list"></div>
+        </section>
+
+    </main>
+
+    <!-- Modal ดูรายละเอียดกิจกรรม -->
+    <div id="detailModal" class="modal-backdrop">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="detailTitle">รายละเอียดกิจกรรม</h3>
+                <button type="button" class="close-btn" onclick="closeDetailModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="detailBody"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeDetailModal()">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal เพิ่ม/แก้ไขข้อมูลกิจกรรม (สำหรับ Admin) -->
+    <div id="activityFormModal" class="modal-backdrop">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="activityModalTitle">เพิ่มกิจกรรมใหม่</h3>
+                <button type="button" class="close-btn" onclick="closeActivityFormModal()">&times;</button>
+            </div>
+            <form id="activityForm">
+                <div class="modal-body">
+                    <input type="hidden" id="actId">
+                    <div class="form-group">
+                        <label for="actName">ชื่อกิจกรรม *</label>
+                        <input type="text" id="actName" placeholder="ระบุชื่อโครงการหรือกิจกรรม" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="actDate">วันที่จัดกิจกรรม *</label>
+                            <input type="date" id="actDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="actStatus">สถานะการจัดกิจกรรม *</label>
+                            <select id="actStatus" required>
+                                <option value="กำลังจะจัดขึ้น">กำลังจะจัดขึ้น</option>
+                                <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
+                                <option value="เสร็จสิ้นแล้ว">เสร็จสิ้นแล้ว</option>
+                                <option value="เลื่อนการจัดงาน">เลื่อนการจัดงาน</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="actLocation">สถานที่จัดกิจกรรม *</label>
+                            <input type="text" id="actLocation" placeholder="เช่น หอประชุมใหญ่ วิทยาลัยเทคนิคนางรอง" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="actCategory">หมวดหมู่กิจกรรม</label>
+                            <select id="actCategory">
+                                <option value="กิจกรรมวิชาการ">กิจกรรมวิชาการ</option>
+                                <option value="กิจกรรมส่งเสริมคุณธรรม">กิจกรรมส่งเสริมคุณธรรม</option>
+                                <option value="กิจกรรมกีฬาและนันทนาการ">กิจกรรมกีฬาและนันทนาการ</option>
+                                <option value="กิจกรรมจิตอาสาและชุมชน">กิจกรรมจิตอาสาและชุมชน</option>
+                                <option value="กำหนดการสถานศึกษา">กำหนดการสถานศึกษา</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="actDescription">รายละเอียดงาน</label>
+                        <textarea id="actDescription" rows="4" placeholder="ระบุกำหนดการ กลุ่มเป้าหมาย หรือรายละเอียดเพิ่มเติม..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeActivityFormModal()">ยกเลิก</button>
+                    <button type="submit" id="saveActivityBtn" class="btn btn-primary">บันทึกข้อมูลกิจกรรม</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal ตั้งค่าการเชื่อมต่อ Supabase -->
+    <div id="configModal" class="modal-backdrop">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚙️ ตั้งค่าการเชื่อมต่อ Supabase</h3>
+                <button type="button" class="close-btn" onclick="closeConfigModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
+                    ใส่ค่า <strong>Project URL</strong> และ <strong>Anon Public Key</strong> จากโปรเจกต์ Supabase ของคุณ
+                </p>
+                <div class="form-group">
+                    <label for="cfgSupabaseUrl">Supabase Project URL</label>
+                    <input type="url" id="cfgSupabaseUrl" placeholder="https://xxxxxxxxxxxx.supabase.co">
+                </div>
+                <div class="form-group">
+                    <label for="cfgSupabaseKey">Supabase Anon Public Key</label>
+                    <textarea id="cfgSupabaseKey" rows="3" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="resetSupabaseConfig()">สลับกลับโหมดจำลอง</button>
+                <button type="button" class="btn btn-primary" onclick="saveSupabaseConfig()">บันทึกและเชื่อมต่อ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
