@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ / ลงทะเบียน | ระบบปฏิทินกิจกรรมวิทยาลัยเทคนิคนางรอง</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- โหลดไลบรารี Supabase JS Client v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="auth">
+
+    <!-- แถบแสดงสถานะการเชื่อมต่อฐานข้อมูล -->
+    <div id="connectionBanner" class="connection-banner">
+        <span id="connectionStatusText">กำลังตรวจสอบการเชื่อมต่อฐานข้อมูล...</span>
+        <button type="button" class="banner-btn" onclick="openConfigModal()">ตั้งค่า Supabase URL / Key</button>
+    </div>
+
+    <main class="auth-wrapper">
+        <div class="auth-container">
+            <!-- ฝั่งซ้าย: ข้อมูลแนะนำระบบวิทยาลัยเทคนิคนางรอง -->
+            <section class="auth-hero">
+                <div>
+                    <div class="college-badge">
+                        <span>🏛️</span>
+                        <span>วิทยาลัยเทคนิคนางรอง (Nangrong Technical College)</span>
+                    </div>
+                    <h1>ระบบลงทะเบียนเพื่อดูปฏิทินกิจกรรมสถานศึกษา</h1>
+                    <p>
+                        ศูนย์รวมข้อมูลตารางกิจกรรมวิชาการ กิจกรรมพัฒนาผู้เรียน และกำหนดการสำคัญสำหรับนักเรียน นักศึกษา และบุคลากรของวิทยาลัยเทคนิคนางรอง
+                    </p>
+
+                    <ul class="hero-features">
+                        <li>
+                            <span class="icon">🔐</span>
+                            <span>ยืนยันตัวตนปลอดภัยด้วยระบบ Supabase Authentication</span>
+                        </li>
+                        <li>
+                            <span class="icon">📅</span>
+                            <span>ตรวจสอบตารางปฏิทินกิจกรรมรายเดือนและสถานะการจัดงาน</span>
+                        </li>
+                        <li>
+                            <span class="icon">📍</span>
+                            <span>ดูรายละเอียดงาน วันเวลา และสถานที่จัดกิจกรรมครบถ้วน</span>
+                        </li>
+                        <li>
+                            <span class="icon">🛠️</span>
+                            <span>รองรับการเพิ่มและแก้ไขข้อมูลกิจกรรมสำหรับผู้ดูแลระบบ</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="hero-footer">
+                    รายวิชา 31901-2008 การพัฒนาซอฟต์แวร์รูปแบบเดฟออฟส์ (DevOps)<br>
+                    ระดับชั้นประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.)
+                </div>
+            </section>
+
+            <!-- ฝั่งขวา: แบบฟอร์มเข้าสู่ระบบและลงทะเบียน -->
+            <section class="auth-form-panel">
+                <div class="tab-switcher">
+                    <button type="button" id="tabLoginBtn" class="tab-btn active" onclick="switchAuthTab('login')">
+                        เข้าสู่ระบบ (Login)
+                    </button>
+                    <button type="button" id="tabRegisterBtn" class="tab-btn" onclick="switchAuthTab('register')">
+                        สมัครสมาชิก (Register)
+                    </button>
+                </div>
+
+                <!-- กล่องแจ้งเตือนสถานะ -->
+                <div id="authAlert" class="alert-box"></div>
+
+                <!-- ฟอร์มเข้าสู่ระบบ -->
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">อีเมลผู้ใช้งาน (Email)</label>
+                        <input type="email" id="loginEmail" placeholder="เช่น student@nrtc.ac.th" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">รหัสผ่าน (Password)</label>
+                        <input type="password" id="loginPassword" placeholder="กรอกรหัสผ่านอย่างน้อย 6 ตัวอักษร" required>
+                    </div>
+                    <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-full">
+                        เข้าสู่ระบบดูปฏิทินกิจกรรม
+                    </button>
+                </form>
+
+                <!-- ฟอร์มสมัครสมาชิกใหม่ -->
+                <form id="registerForm" class="hidden">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="regStudentId">รหัสนักศึกษา / บุคลากร</label>
+                            <input type="text" id="regStudentId" placeholder="เช่น 67319010001" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regDepartment">แผนกวิชา / ฝ่ายงาน</label>
+                            <select id="regDepartment" required>
+                                <option value="">-- เลือกแผนกวิชา --</option>
+                                <option value="เทคโนโลยีสารสนเทศ">เทคโนโลยีสารสนเทศ</option>
+                                <option value="เทคโนโลยีธุรกิจดิจิทัล">เทคโนโลยีธุรกิจดิจิทัล</option>
+                                <option value="ช่างยนต์">ช่างยนต์</option>
+                                <option value="ช่างกลโรงงาน">ช่างกลโรงงาน</option>
+                                <option value="ช่างเชื่อมโลหะ">ช่างเชื่อมโลหะ</option>
+                                <option value="ช่างไฟฟ้ากำลัง">ช่างไฟฟ้ากำลัง</option>
+                                <option value="ช่างอิเล็กทรอนิกส์">ช่างอิเล็กทรอนิกส์</option>
+                                <option value="ช่างก่อสร้าง">ช่างก่อสร้าง</option>
+                                <option value="การบัญชี">การบัญชี</option>
+                                <option value="การตลาด">การตลาด</option>
+                                <option value="ครูและบุคลากรทางการศึกษา">ครูและบุคลากรทางการศึกษา</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regFullName">ชื่อ - นามสกุล</label>
+                        <input type="text" id="regFullName" placeholder="เช่น นายสมชาย ใจดี" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regEmail">อีเมล (Email)</label>
+                        <input type="email" id="regEmail" placeholder="เช่น somchai@nrtc.ac.th" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="regPassword">รหัสผ่าน (อย่างน้อย 6 ตัว)</label>
+                            <input type="password" id="regPassword" minlength="6" placeholder="กำหนดรหัสผ่าน" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regRole">ประเภทผู้ใช้งาน</label>
+                            <select id="regRole">
+                                <option value="member">นักเรียน / นักศึกษา / บุคลากร</option>
+                                <option value="admin">ผู้ดูแลระบบ (Admin จัดการกิจกรรม)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-full">
+                        ลงทะเบียนสมาชิกใหม่
+                    </button>
+                </form>
+
+                <!-- ปุ่มทดสอบด่วนสำหรับโหมดสาธิต -->
+                <div id="demoQuickBox" class="demo-quick-box hidden">
+                    <p class="demo-quick-title">⚡ ทดสอบใช้งานด่วนในโหมดจำลอง (ไม่ต้องกรอกฟอร์ม)</p>
+                    <div class="demo-btn-group">
+                        <button type="button" class="demo-btn" onclick="quickDemoLogin('member')">
+                            👨‍🎓 เข้าใช้งานฐานะนักศึกษา
+                        </button>
+                        <button type="button" class="demo-btn" onclick="quickDemoLogin('admin')">
+                            🛠️ เข้าใช้งานฐานะ Admin
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal ตั้งค่าการเชื่อมต่อ Supabase -->
+    <div id="configModal" class="modal-backdrop">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚙️ ตั้งค่าการเชื่อมต่อ Supabase</h3>
+                <button type="button" class="close-btn" onclick="closeConfigModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
+                    คุณสามารถใส่ค่า <strong>Project URL</strong> และ <strong>Anon Public Key</strong> ในไฟล์ <code>.env</code> หรือกรอกด้านล่างเพื่อเชื่อมต่อฐานข้อมูล Supabase จริงได้ทันที
+                </p>
+                <div class="form-group">
+                    <label for="cfgSupabaseUrl">Supabase Project URL</label>
+                    <input type="url" id="cfgSupabaseUrl" placeholder="https://xxxxxxxxxxxx.supabase.co">
+                </div>
+                <div class="form-group">
+                    <label for="cfgSupabaseKey">Supabase Anon Public Key</label>
+                    <textarea id="cfgSupabaseKey" rows="3" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="resetSupabaseConfig()">สลับกลับโหมดจำลอง</button>
+                <button type="button" class="btn btn-primary" onclick="saveSupabaseConfig()">บันทึกและเชื่อมต่อ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
