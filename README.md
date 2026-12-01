@@ -2,7 +2,8 @@
 
 **รายวิชา:** `31901-2008` การพัฒนาซอฟต์แวร์รูปแบบเดฟออฟส์ (DevOps)  
 **ระดับชั้น:** ประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.)  
-**สถานศึกษา:** วิทยาลัยเทคนิคนางรอง (Nangrong Technical College)
+**สถานศึกษา:** วิทยาลัยเทคนิคนางรอง (Nangrong Technical College)  
+**🌐 เว็บไซต์ออนไลน์ (GitHub Pages):** [https://h3xtordd.github.io/nrtc-activity-calendar/](https://h3xtordd.github.io/nrtc-activity-calendar/)
 
 ---
 

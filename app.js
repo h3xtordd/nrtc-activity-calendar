@@ -19,6 +19,12 @@ const todayDate = new Date();
 let calendarYear = todayDate.getFullYear();
 let calendarMonth = todayDate.getMonth();
 
+// ค่าเชื่อมต่อเริ่มต้นแบบ Publishable Key (ปลอดภัยสำหรับฝั่งไคลเอนต์ภายใต้ RLS สำหรับใช้งานบน GitHub Pages ที่ไม่มีไฟล์ .env)
+const DEFAULT_SUPABASE_CONFIG = {
+    URL: 'https://qdzrtnkjninsgdiityuh.supabase.co',
+    ANON_KEY: 'sb_publishable_AixpivyIPaDnTRtQ-NdiqA_ThVDrFXR'
+};
+
 // คีย์สำหรับเก็บข้อมูลจำลองใน LocalStorage
 const STORAGE_KEYS = {
     CFG_URL: 'nrtc_supabase_url',
@@ -70,8 +76,14 @@ async function initSupabaseConnection() {
                 }
             }
         } catch (_) {
-            // กรณีเปิดไฟล์แบบดับเบิลคลิก (file://) เบราว์เซอร์จะไม่อนุญาตให้ fetch .env จะสลับใช้โหมดจำลองอัตโนมัติ
+            // กรณีเปิดผ่าน GitHub Pages หรือ file:// ที่ไม่มีไฟล์ .env
         }
+    }
+
+    // หากอยู่บน GitHub Pages (ไฟล์ .env ถูกยกเว้นใน .gitignore) ให้ใช้ค่า Publishable Key เริ่มต้นของโปรเจกต์
+    if (!url || !anonKey) {
+        url = DEFAULT_SUPABASE_CONFIG.URL;
+        anonKey = DEFAULT_SUPABASE_CONFIG.ANON_KEY;
     }
 
     if (isValidSupabaseConfig(url, anonKey) && window.supabase) {
