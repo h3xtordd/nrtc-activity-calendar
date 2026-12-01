@@ -10,12 +10,6 @@
 </head>
 <body data-page="auth">
 
-    <!-- แถบแสดงสถานะการเชื่อมต่อฐานข้อมูล -->
-    <div id="connectionBanner" class="connection-banner">
-        <span id="connectionStatusText">กำลังตรวจสอบการเชื่อมต่อฐานข้อมูล...</span>
-        <button type="button" class="banner-btn" onclick="openConfigModal()">ตั้งค่า Supabase URL / Key</button>
-    </div>
-
     <main class="auth-wrapper">
         <div class="auth-container">
             <!-- ฝั่งซ้าย: ข้อมูลแนะนำระบบวิทยาลัยเทคนิคนางรอง -->
@@ -140,48 +134,9 @@
                     </button>
                 </form>
 
-                <!-- ปุ่มทดสอบด่วนสำหรับโหมดสาธิต -->
-                <div id="demoQuickBox" class="demo-quick-box hidden">
-                    <p class="demo-quick-title">⚡ ทดสอบใช้งานด่วนในโหมดจำลอง (ไม่ต้องกรอกฟอร์ม)</p>
-                    <div class="demo-btn-group">
-                        <button type="button" class="demo-btn" onclick="quickDemoLogin('member')">
-                            👨‍🎓 เข้าใช้งานฐานะนักศึกษา
-                        </button>
-                        <button type="button" class="demo-btn" onclick="quickDemoLogin('admin')">
-                            🛠️ เข้าใช้งานฐานะ Admin
-                        </button>
-                    </div>
-                </div>
             </section>
         </div>
     </main>
-
-    <!-- Modal ตั้งค่าการเชื่อมต่อ Supabase -->
-    <div id="configModal" class="modal-backdrop">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>⚙️ ตั้งค่าการเชื่อมต่อ Supabase</h3>
-                <button type="button" class="close-btn" onclick="closeConfigModal()">&times;</button>
-            </div>
-            <div class="modal-body">
-                <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
-                    คุณสามารถใส่ค่า <strong>Project URL</strong> และ <strong>Anon Public Key</strong> ในไฟล์ <code>.env</code> หรือกรอกด้านล่างเพื่อเชื่อมต่อฐานข้อมูล Supabase จริงได้ทันที
-                </p>
-                <div class="form-group">
-                    <label for="cfgSupabaseUrl">Supabase Project URL</label>
-                    <input type="url" id="cfgSupabaseUrl" placeholder="https://xxxxxxxxxxxx.supabase.co">
-                </div>
-                <div class="form-group">
-                    <label for="cfgSupabaseKey">Supabase Anon Public Key</label>
-                    <textarea id="cfgSupabaseKey" rows="3" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" onclick="resetSupabaseConfig()">สลับกลับโหมดจำลอง</button>
-                <button type="button" class="btn btn-primary" onclick="saveSupabaseConfig()">บันทึกและเชื่อมต่อ</button>
-            </div>
-        </div>
-    </div>
 
     <script src="app.js"></script>
 </body>

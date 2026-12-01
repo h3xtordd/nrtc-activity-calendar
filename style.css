@@ -80,7 +80,7 @@ h1, h2, h3, h4, .font-heading {
 
 /* ================= หน้าเข้าสู่ระบบและลงทะเบียน (index.html) ================= */
 .auth-wrapper {
-    min-height: calc(100vh - 40px);
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
